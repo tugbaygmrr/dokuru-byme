@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream text-ink font-body antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: #ff5c93;
+    color: #fff4da;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+
+  /* Odak görünürlüğü — erişilebilirlik */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible {
+    outline: 3px solid #1b1512;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  /* Sayfanın her yerinde tekrar eden kalın konturlu kart */
+  .card-chunk {
+    @apply rounded-[28px] border-[3px] border-ink bg-white;
+  }
+
+  /* Grain / noise dokusu — bölümlerin üstüne ince kaplama */
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: var(--grain);
+    background-size: 140px 140px;
+    opacity: 0.06;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+    z-index: 0;
+  }
+
+  /* Sticker etiketi */
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border-[3px] border-ink px-4 py-1.5 font-display font-semibold shadow-sticker;
+  }
+
+  .btn-ink {
+    @apply inline-flex items-center gap-2 rounded-full border-[3px] border-ink bg-ink px-7 py-3.5 font-display text-lg font-semibold text-cream shadow-pop-sunny transition-all duration-200;
+  }
+
+  .btn-ink:hover {
+    @apply -translate-y-1;
+    box-shadow: 8px 10px 0 0 #ffd23f;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 rounded-full border-[3px] border-ink bg-white px-7 py-3.5 font-display text-lg font-semibold text-ink shadow-sticker transition-all duration-200;
+  }
+
+  .btn-ghost:hover {
+    @apply -translate-y-1 shadow-pop;
+  }
+
+  .section-title {
+    font-family: var(--font-heading), var(--font-display), sans-serif;
+    @apply text-4xl font-bold leading-[1.08] sm:text-5xl md:text-6xl;
+  }
+
+  /* Yatay kaydırma şeridi için gizli scrollbar */
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Kesintisiz marquee (Tailwind animasyonuyla birlikte) */
+.marquee-track {
+  display: inline-flex;
+  min-width: 200%;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+/* prefers-reduced-motion: hareketi sadeleştir */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .marquee-track {
+    min-width: 100%;
+  }
+}
