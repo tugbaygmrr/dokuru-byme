@@ -7,7 +7,7 @@ export default function ProductGrid() {
   return (
     <section
       id="urunler"
-      className="grain relative z-10 -mt-6 rounded-t-[48px] border-t-[3px] border-ink bg-sunny px-4 pb-24 pt-16 sm:px-6"
+      className="grain relative z-10 -mt-6 rounded-t-[48px] bg-sunny px-4 pb-24 pt-16 sm:px-6"
       aria-labelledby="urunler-baslik"
     >
       <div className="mx-auto max-w-7xl">

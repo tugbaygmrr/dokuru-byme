@@ -72,7 +72,7 @@ export default function BrandStory() {
     <section
       id="hikaye"
       ref={sectionRef}
-      className="grain relative overflow-hidden border-y-[3px] border-ink bg-gradient-to-br from-tangerine via-punch to-bubble px-4 py-20 text-cream sm:px-6"
+      className="grain relative overflow-hidden bg-cream px-4 py-20 text-ink sm:px-6"
       aria-labelledby="hikaye-baslik"
     >
       <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
@@ -114,9 +114,9 @@ export default function BrandStory() {
             <h2 id="hikaye-baslik" className="section-title">
               MEYVEYE BİRAZ
               <br />
-              <span className="text-sunny">EĞLENCE KATTIK.</span>
+              <span className="text-tangerine">EĞLENCE KATTIK.</span>
             </h2>
-            <p className="mt-5 max-w-lg font-body text-lg font-semibold text-cream/90">
+            <p className="mt-5 max-w-lg font-body text-lg font-semibold text-ink/75">
               Biz meyvelerin sadece sağlıklı olmakla yetinmemesi gerektiğini düşündük. Onları
               dondurduk, suyunu aldık, çıtırtısını bıraktık. Sonra renkli paketlere ve koleksiyonluk
               stickerlara koyduk.
@@ -126,7 +126,7 @@ export default function BrandStory() {
           <ul className="mt-8 grid gap-4 sm:grid-cols-3">
             {storyFeatures.map((feature, i) => (
               <Reveal as="li" key={feature.title} delay={i * 0.1}>
-                <div className="flex h-full flex-col rounded-3xl border-[3px] border-ink bg-cream p-4 text-ink shadow-sticker">
+                <div className="flex h-full flex-col rounded-3xl border-[3px] border-ink bg-white p-4 text-ink shadow-sticker">
                   <span
                     className="mb-2 flex h-11 w-11 items-center justify-center rounded-2xl border-[3px] border-ink text-2xl"
                     style={{ backgroundColor: feature.color }}

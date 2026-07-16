@@ -10,7 +10,7 @@ export default function SocialGallery() {
   return (
     <section
       id="tarifler"
-      className="grain relative overflow-hidden border-t-[3px] border-ink bg-sky px-4 py-20 sm:px-6"
+      className="grain relative overflow-hidden bg-cream px-4 py-20 sm:px-6"
       aria-labelledby="ugc-baslik"
     >
       <div className="mx-auto max-w-7xl">

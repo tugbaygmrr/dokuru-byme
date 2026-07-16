@@ -96,8 +96,14 @@ export default function BuildYourBox() {
   return (
     <section
       id="kutu-yap"
-      className="grain relative overflow-hidden border-y-[3px] border-ink bg-lime px-4 py-20 sm:px-6"
+      className="grain relative overflow-hidden px-4 py-20 sm:px-6"
       aria-labelledby="kutu-baslik"
+      style={{
+        backgroundColor: "#FFF4DA",
+        backgroundImage:
+          "linear-gradient(to right, rgba(27,21,18,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(27,21,18,0.08) 1px, transparent 1px)",
+        backgroundSize: "32px 32px",
+      }}
     >
       <div className="mx-auto max-w-7xl">
         <Reveal className="mb-10 max-w-xl">

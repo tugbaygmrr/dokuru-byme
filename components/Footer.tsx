@@ -7,7 +7,7 @@ export default function Footer() {
   const year = 2026;
 
   return (
-    <footer className="relative overflow-hidden border-t-[3px] border-ink bg-grape text-cream">
+    <footer className="relative overflow-hidden bg-cream text-ink">
       {/* Dönen gülen çilek */}
       <div className="pointer-events-none absolute -right-10 -top-16 hidden select-none md:block">
         <div className="animate-spinslow motion-reduce:animate-none">
@@ -20,13 +20,13 @@ export default function Footer() {
           {/* Marka bloğu */}
           <div>
             <Image
-              src="/images/logo-light.png"
+              src="/images/logo.png"
               alt="dokuru market"
               width={464}
               height={96}
               className="h-12 w-auto sm:h-14"
             />
-            <p className="mt-5 max-w-sm font-body text-cream/80">
+            <p className="mt-5 max-w-sm font-body text-ink/70">
               Gerçek meyveleri dondurduk, kuruttuk ve aşırı eğlenceli paketlere koyduk. İlave
               sıkıcılık içermez.
             </p>
@@ -34,14 +34,14 @@ export default function Footer() {
               <a
                 href="#"
                 aria-label="Instagram"
-                className="rounded-full border-2 border-cream/40 bg-white/10 p-3 transition-colors hover:bg-white/20"
+                className="rounded-full border-[3px] border-ink bg-white p-3 text-ink shadow-sticker transition-transform hover:-translate-y-0.5"
               >
                 <Instagram size={20} />
               </a>
               <a
                 href="#"
                 aria-label="TikTok"
-                className="rounded-full border-2 border-cream/40 bg-white/10 p-3 transition-colors hover:bg-white/20"
+                className="rounded-full border-[3px] border-ink bg-white p-3 text-ink shadow-sticker transition-transform hover:-translate-y-0.5"
               >
                 <Music2 size={20} />
               </a>
@@ -52,8 +52,8 @@ export default function Footer() {
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
             {footerLinks.map((col) => (
               <nav key={col.title} aria-label={col.title}>
-                <h3 className="mb-3 flex items-center gap-1.5 font-display text-lg font-semibold text-sunny">
-                  <Doodle type="star" color="#FFD23F" className="h-4 w-4" />
+                <h3 className="mb-3 flex items-center gap-1.5 font-display text-lg font-semibold text-ink">
+                  <Doodle type="star" color="#FF8A3D" className="h-4 w-4" />
                   {col.title}
                 </h3>
                 <ul className="space-y-2">
@@ -61,7 +61,7 @@ export default function Footer() {
                     <li key={link.label}>
                       <a
                         href={link.href}
-                        className="font-body text-cream/80 transition-colors hover:text-cream hover:underline"
+                        className="font-body text-ink/70 transition-colors hover:text-ink hover:underline"
                       >
                         {link.label}
                       </a>
@@ -73,9 +73,9 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t-2 border-cream/20 pt-6 text-sm text-cream/70 sm:flex-row sm:items-center">
+        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t-2 border-ink/15 pt-6 text-sm text-ink/60 sm:flex-row sm:items-center">
           <p>© {year} DOKURU! Tüm çıtırtılar saklıdır.</p>
-          <p className="font-hand text-xl text-sunny">Bir paket aç, günü kurtar. ✦</p>
+          <p className="font-hand text-xl text-tangerine">Bir paket aç, günü kurtar. ✦</p>
         </div>
       </div>
     </footer>
